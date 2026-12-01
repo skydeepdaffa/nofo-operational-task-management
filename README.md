@@ -2,8 +2,8 @@
 
 ## Isi project
 - `dashboard.php`: ringkasan Field Task, status, farmer group, dan penugasan.
-- `fieldtask/`: CRUD Field Task dari Keandrea.
-- `assignment/`: modul penugasan karyawan dari Muthiah.
+- `fieldtask/`: CRUD Field Task 
+- `assignment/`: modul penugasan karyawan 
 - `layout/`, `assets/`: navigasi, CSS, dan JavaScript bersama.
 - `config/db.php`: konfigurasi koneksi lokal PostgreSQL.
 
