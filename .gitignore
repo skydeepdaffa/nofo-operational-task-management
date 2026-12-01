@@ -1,0 +1,17 @@
+# Konfigurasi database lokal
+/config/db.php
+
+# File sementara dan log
+*.log
+
+# File sistem operasi
+Thumbs.db
+.DS_Store
+
+# Abaikan konfigurasi database lokal
+/config/db.php
+
+# File sementara
+*.log
+Thumbs.db
+.DS_Store
