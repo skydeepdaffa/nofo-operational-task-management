@@ -11,6 +11,11 @@ if ($taskid === "") {
     die("Task ID tidak ditemukan.");
 }
 
+if (!preg_match('/^[A-Za-z0-9]+$/', $taskid)) {
+    http_response_code(400);
+    die("Format Task ID tidak valid. Task ID hanya boleh berisi huruf dan angka.");
+}
+
 // Mengambil data kelompok tani
 $stmtGroup = $conn->query("
     SELECT farmergroupid, namakelompok

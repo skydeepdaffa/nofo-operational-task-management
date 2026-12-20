@@ -16,7 +16,6 @@ $groups = $stmtGroup->fetchAll(PDO::FETCH_ASSOC);
 // Proses menyimpan data
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $taskid = trim($_POST["taskid"] ?? "");
     $farmergroupid = $_POST["farmergroupid"] ?? "";
     $jenistugas = trim($_POST["jenistugas"] ?? "");
     $deskripsi = trim($_POST["deskripsi"] ?? "");
@@ -27,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $prioritas = $_POST["prioritas"] ?? "";
 
     if (
-        $taskid === "" || $farmergroupid === "" ||
+        $farmergroupid === "" ||
         $jenistugas === "" || $deskripsi === "" ||
         $lokasi === "" || $tglpenugasan === "" ||
         $tglselesai === "" || $status === "" ||
@@ -42,17 +41,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Prioritas tidak valid.";
     } else {
         try {
+            // Task ID dibuat otomatis oleh PostgreSQL
             $sql = "INSERT INTO public.fieldtask
-                    (taskid, farmergroupid, jenistugas, deskripsi,
+                    (farmergroupid, jenistugas, deskripsi,
                      lokasi, tglpenugasan, tglselesai, status, prioritas)
                     VALUES
-                    (:taskid, :farmergroupid, :jenistugas, :deskripsi,
+                    (:farmergroupid, :jenistugas, :deskripsi,
                      :lokasi, :tglpenugasan, :tglselesai, :status, :prioritas)";
 
             $stmt = $conn->prepare($sql);
 
             $stmt->execute([
-                ":taskid" => $taskid,
                 ":farmergroupid" => $farmergroupid,
                 ":jenistugas" => $jenistugas,
                 ":deskripsi" => $deskripsi,
@@ -67,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
 
         } catch (PDOException $e) {
-            $error = "Gagal menyimpan data. Pastikan Task ID belum digunakan.";
+            $error = "Gagal menyimpan data. Periksa kembali informasi yang dimasukkan.";
         }
     }
 }
@@ -157,11 +156,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="POST">
-
-        <label>Task ID</label>
-        <input type="text" name="taskid"
-               placeholder="Contoh: TS006" required
-               value="<?= htmlspecialchars($_POST['taskid'] ?? '') ?>">
 
         <label>Kelompok Tani</label>
         <select name="farmergroupid" required>
